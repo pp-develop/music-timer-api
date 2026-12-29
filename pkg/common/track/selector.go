@@ -48,7 +48,7 @@ func MakeTracks(allTracks []model.Track, totalPlayTimeMs int) (bool, []model.Tra
 	// ギャップを埋めるトラックを探す
 	// 10分以上のプレイリストでは許容誤差あり、10分未満では完全一致のみ
 	var isTrackFound bool
-	getTrack := GetTrackByDuration(allTracks, remainingTime, totalPlayTimeMs)
+	getTrack := GetTrackByDuration(allTracks[len(tracks):], remainingTime, totalPlayTimeMs)
 	if len(getTrack) > 0 {
 		isTrackFound = true
 		tracks = append(tracks, getTrack...)
