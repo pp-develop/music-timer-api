@@ -160,6 +160,24 @@ func TestMakeTracks_FindGapFiller(t *testing.T) {
 	}
 }
 
+// 残り時間を埋めるときに、選択済みの曲をもう一度使わない。
+func TestMakeTracks_SkipSelectedTracks(t *testing.T) {
+	tracks := []model.Track{
+		{Uri: "first", DurationMs: 60000},
+		{Uri: "long", DurationMs: 180000},
+		{Uri: "other", DurationMs: 60000},
+	}
+
+	if ok, got := MakeTracks(tracks[:2], 120000); ok {
+		t.Errorf("expected no match without reusing the first track, got %v", got)
+	}
+
+	ok, got := MakeTracks(tracks, 120000)
+	if !ok || len(got) != 2 || got[0].Uri != "first" || got[1].Uri != "other" {
+		t.Errorf("expected first and other, got %v (success=%v)", got, ok)
+	}
+}
+
 // =============================================================================
 // GetTrackByDuration 関数のテスト
 // =============================================================================
